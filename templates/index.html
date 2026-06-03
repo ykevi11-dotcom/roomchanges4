@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="refresh" content="60">
+    <title>Room Changes</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #0165FC;
+            padding: 10px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        form {
+            margin-bottom: 10px;
+        }
+
+        input {
+            padding: 4px;
+            margin: 1px;
+        }
+
+        button {
+            padding: 4px 8px;
+            cursor: pointer;
+        }
+
+        .room-box {
+            background: white;
+            padding: 5px;
+            margin-bottom: 5px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>School Room Changes</h1>
+
+    <form action="/add" method="POST">
+
+        <input type="text" name="class" placeholder="Class Name" required>
+
+        <input type="text" name="before" placeholder="Previous Room" required>
+
+        <input type="text" name="now" placeholder="New Room" required>
+
+        <input type="text" name="time" placeholder="Time" required>
+
+        <button type="submit">Add Change</button>
+
+    </form>
+
+    <form action="/delete" method="POST">
+
+        <input type="text" name="class" placeholder="Class To Delete" required>
+
+        <button type="submit">Delete</button>
+
+    </form>
+
+    <h2>Current Room Changes</h2>
+
+    {% for class_name, info in room_changes.items() %}
+
+        <div class="room-box">
+
+            <h3>{{ class_name }}</h3>
+
+            <p>Before: {{ info.before }}</p>
+
+            <p>Now: {{ info.now }}</p>
+
+            <p>Time: {{ info.time }}</p>
+
+        </div>
+
+    {% endfor %}
+
+</body>
+</html>
